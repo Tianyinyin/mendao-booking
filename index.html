@@ -7,32 +7,33 @@
 <meta name="description" content="门道上门喂养预约申请">
 <title>门道 · 上门喂养预约</title>
 <style>
-:root{--ink:#20332e;--muted:#718078;--line:#e4eae6;--paper:#f5f7f4;--green:#29483e;--white:#fff}
+:root{--ink:#20332e;--muted:#718078;--line:#e4eae6;--paper:#f3f6f2;--green:#29483e;--white:#fff;--soft:#edf3ef}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55}
-.hero{background:var(--green);color:white;padding:32px 22px 42px;border-radius:0 0 28px 28px}
-.hero-inner,.wrap{max-width:680px;margin:auto}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+.hero{background:linear-gradient(135deg,#21483b,#315d4b);color:white;padding:34px 22px 48px;border-radius:0 0 30px 30px}
+.hero-inner,.wrap{max-width:760px;margin:auto}
 .brand{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:2px;color:#d8e3dc}
 .mark{width:34px;height:34px;border:1px solid #b8c9bf;border-radius:11px;display:grid;place-items:center;font-size:18px}
-h1{font-size:27px;line-height:1.25;margin:25px 0 8px;font-weight:650}
+h1{font-size:clamp(27px,5vw,34px);line-height:1.25;margin:24px 0 8px;font-weight:700}
 .hero p{margin:0;color:#d5e0d9;font-size:14px}
-.wrap{padding:0 16px 48px;margin-top:-19px}
-.card{background:var(--white);border:1px solid #edf0ed;border-radius:18px;padding:22px 18px;margin-bottom:14px;box-shadow:0 7px 22px rgba(24,48,39,.035)}
-.section-title{font-size:16px;font-weight:650;margin:0 0 17px;display:flex;align-items:center;gap:9px}
-.num{width:25px;height:25px;border-radius:8px;background:#edf3ef;color:var(--green);display:grid;place-items:center;font-size:12px}
+.wrap{padding:0 16px 48px;margin-top:-20px}
+.card{background:var(--white);border:1px solid #e8eee9;border-radius:18px;padding:24px 22px;margin-bottom:15px;box-shadow:0 8px 25px rgba(24,48,39,.045)}
+.section-title{font-size:17px;font-weight:700;margin:0 0 18px;display:flex;align-items:center;gap:10px}
+.num{width:27px;height:27px;border-radius:9px;background:var(--soft);color:var(--green);display:grid;place-items:center;font-size:12px}
 .field{margin:0 0 16px}.field:last-child{margin-bottom:0}
-label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+label{display:block;font-size:13px;font-weight:650;margin-bottom:7px}
 .req{color:#bd6d4e;margin-left:3px}
-input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 13px;font:inherit;font-size:14px;color:var(--ink);background:#fff;outline:none}
-input:focus,select:focus,textarea:focus{border-color:#78988a;box-shadow:0 0 0 3px rgba(90,132,111,.1)}
-textarea{resize:vertical;min-height:86px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px 13px;font:inherit;font-size:14px;color:var(--ink);background:#fff;outline:none;min-height:46px}
+input:focus,select:focus,textarea:focus{border-color:#78988a;box-shadow:0 0 0 3px rgba(90,132,111,.11)}
+textarea{resize:vertical;min-height:90px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hint{font-size:12px;color:var(--muted);margin-top:6px}
-.checks{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.check{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px}
-.check input{width:auto;accent-color:var(--green)}
-.notice{font-size:12px;color:#6c786f;background:#f5f8f5;padding:12px;border-radius:10px;margin-top:14px}
-.submit{width:100%;border:0;border-radius:12px;background:var(--green);color:white;padding:15px;font-size:15px;font-weight:650;cursor:pointer}
+.hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.65}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;margin:0;cursor:pointer}
+.check:has(input:checked){border-color:#6e9a7d;background:#f0f6f0}
+.check input,.consent input{width:18px;height:18px;min-height:0;accent-color:var(--green);flex:none}
+.notice{font-size:12px;color:#66756c;background:#f4f8f4;padding:13px;border-radius:11px;margin-top:14px;line-height:1.75}
+.submit{width:100%;border:0;border-radius:12px;background:var(--green);color:white;padding:16px;font-size:15px;font-weight:700;cursor:pointer}
 .submit:hover{background:#1d3930}
 .privacy{font-size:11px;color:var(--muted);text-align:center;margin:12px 8px 0}
 footer{text-align:center;color:#9aa69f;font-size:11px;padding:0 0 28px}
@@ -41,7 +42,20 @@ footer{text-align:center;color:#9aa69f;font-size:11px;padding:0 0 28px}
 .result p{font-size:13px;color:var(--muted)}
 .download{display:inline-block;text-decoration:none;background:var(--green);color:white;border-radius:10px;padding:12px 18px;font-size:14px;font-weight:600;margin-top:8px}
 .secondary{display:block;margin:14px auto 0;border:0;background:transparent;color:var(--green);text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
-@media(max-width:480px){.hero{padding-top:27px}.grid{grid-template-columns:1fr}.card{padding:19px 16px}}
+.agreement{border:1px solid #e2eae2;background:#f8faf7;border-radius:13px;padding:15px}
+.agreement details{font-size:13px;line-height:1.8}
+.agreement summary{font-weight:700;cursor:pointer;color:#315b49}
+.agreement ul{padding-left:20px;margin:10px 0}
+.consent{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid #e2eae2;border-radius:11px;background:white;margin:12px 0 0;line-height:1.65;cursor:pointer}
+.consent span{font-size:13px;font-weight:500}
+.summary{border:1px solid #dce8dc;background:linear-gradient(145deg,#f8fbf7,#f0f6f0)}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.summary-item{background:#fff;border:1px solid #e5ece5;border-radius:11px;padding:11px;min-width:0}
+.summary-item small{display:block;color:#89958d;font-size:11px;margin-bottom:4px}
+.summary-item strong{display:block;font-size:13px;line-height:1.6;overflow-wrap:anywhere;font-weight:600}
+.summary-note{font-size:12px;color:#77857c;line-height:1.7;margin:12px 0 0}
+.review-check{border:1px solid #a9c5ad;background:#f6faf5}
+@media(max-width:520px){.hero{padding-top:27px}.grid{grid-template-columns:1fr;gap:0}.card{padding:20px 16px}.checks{gap:8px}.check{padding:10px;font-size:12px}.summary-grid{gap:8px}}
 </style>
 </head>
 <body>
@@ -64,19 +78,21 @@ footer{text-align:center;color:#9aa69f;font-size:11px;padding:0 0 28px}
     <h2 class="section-title"><span class="num">02</span> 上门地址</h2>
     <div class="field"><label for="community">小区 / 楼宇名称<span class="req">*</span></label><input id="community" name="community" placeholder="例如：幸福花园" required maxlength="120"></div>
     <div class="field"><label for="address">详细地址<span class="req">*</span></label><input id="address" name="address" placeholder="楼栋、单元、门牌号" required maxlength="200"></div>
-    <div class="field"><label for="access">上门方式</label><select id="access" name="access"><option value="">请选择（选填）</option><option>客户在家</option><option>提供钥匙 / 门禁方式，后续单独沟通</option><option>其他方式，后续沟通</option></select></div>
+    <div class="field"><label for="access">上门方式</label><select id="access" name="access"><option value="">请选择（后续可沟通）</option><option>客户在家</option><option>提供钥匙 / 门禁方式，后续单独沟通</option><option>其他方式，后续沟通</option></select><p class="hint">请勿在公开预约表单填写门锁密码、门禁码或钥匙藏放位置，具体进门信息请在预约确认后通过安全渠道单独沟通。</p></div>
   </section>
   <section class="card">
     <h2 class="section-title"><span class="num">03</span> 宠物信息</h2>
     <div class="grid">
-      <div class="field"><label for="petName">宠物昵称<span class="req">*</span></label><input id="petName" name="petName" placeholder="宠物的名字" required maxlength="60"></div>
+      <div class="field"><label for="petName">宠物昵称<span class="req">*</span></label><input id="petName" name="petName" placeholder="主要照护宠物的名字" required maxlength="60"></div>
       <div class="field"><label for="petType">宠物类型<span class="req">*</span></label><select id="petType" name="petType" required><option value="">请选择</option><option>猫</option><option>狗</option><option>其他</option></select></div>
     </div>
     <div class="grid">
-      <div class="field"><label for="petCount">宠物数量</label><input id="petCount" name="petCount" type="number" min="1" max="20" value="1"></div>
+      <div class="field"><label for="petCount">宠物数量<span class="req">*</span></label><input id="petCount" name="petCount" type="number" min="1" max="20" value="1" required></div>
       <div class="field"><label for="petAge">年龄</label><input id="petAge" name="petAge" placeholder="例如：2岁" maxlength="40"></div>
     </div>
-    <div class="field"><label for="petNotes">健康情况 / 过敏禁忌 / 性格习惯</label><textarea id="petNotes" name="petNotes" placeholder="例如：对某种食物过敏、怕生、需要喂药等" maxlength="1500"></textarea></div>
+    <div class="field"><label for="petNotes">日常照护习惯 / 喂食说明</label><textarea id="petNotes" name="petNotes" placeholder="例如：每次喂食的分量、喂食时间、用品位置及日常习惯。多只宠物请分别说明差异。" maxlength="1500"></textarea></div>
+    <div class="field"><label for="health">宠物疫苗与健康情况<span class="req">*</span></label><textarea id="health" name="health" required maxlength="1500" placeholder="请说明疫苗接种情况、近期疾病、过敏、用药、传染风险及其他健康问题。如暂无已知问题，请明确填写“暂无已知问题”。"></textarea><p class="hint">此项必填。可在预约确认时提供疫苗本或接种证明供核验。</p></div>
+    <div class="field"><label for="behavior">宠物行为与安全风险<span class="req">*</span></label><textarea id="behavior" name="behavior" required maxlength="1500" placeholder="请说明是否有抓咬史、护食、怕生、应激、攻击或逃跑倾向，以及需要特别注意的接近方式。如暂无相关情况，请明确填写“暂无已知风险”。"></textarea><p class="hint">此项必填，帮助服务人员提前评估接触方式与上门安全。</p></div>
   </section>
   <section class="card">
     <h2 class="section-title"><span class="num">04</span> 服务与时间</h2>
@@ -96,10 +112,50 @@ footer{text-align:center;color:#9aa69f;font-size:11px;padding:0 0 28px}
       <div class="field"><label for="visits">每天上门次数</label><select id="visits" name="visits"><option>1次</option><option>2次</option><option>3次</option><option>按需沟通</option></select></div>
       <div class="field"><label for="time">期望上门时段</label><select id="time" name="time"><option>上午</option><option>中午</option><option>下午</option><option>晚上</option><option>时间灵活，可沟通</option></select></div>
     </div>
-    <div class="field"><label for="special">本次特别交代</label><textarea id="special" name="special" placeholder="仅填写本次预约需要特别注意的事项" maxlength="1500"></textarea></div>
-    <div class="notice">本页面为独立预约表单。提交后会在当前设备生成并下载一份 JSON 预约文件，不会自动发送给门道工作人员，也不代表预约已确认。请将下载的文件发送给门道工作人员完成预约申请。</div>
+    <div class="field"><label for="special">本次特别交代</label><textarea id="special" name="special" placeholder="仅填写本次预约需要特别注意的事项，不会覆盖宠物长期档案" maxlength="1500"></textarea></div>
   </section>
-  <section class="card"><button class="submit" type="submit">生成预约 JSON 文件</button><p class="privacy">请确认联系方式和地址准确。预约文件包含个人及地址信息，请妥善保管并仅发送给服务方。</p></section>
+  <section class="card">
+    <h2 class="section-title"><span class="num">05</span> 服务协议与安全确认</h2>
+    <div class="agreement">
+      <details>
+        <summary>阅读《门道上门宠物照护服务协议》及注意事项</summary>
+        <ul>
+          <li><b>服务范围与费用：</b>以本次勾选项目、预约日期和双方最终确认的价格为准。未明确约定的喂药、医疗、洗护、外出遛宠等不属于默认服务。</li>
+          <li><b>信息真实性：</b>客户应如实提供宠物健康、疫苗、过敏、抓咬史、护食、应激、攻击及逃跑倾向等信息。</li>
+          <li><b>人员安全：</b>出现攻击、失控或现场存在现实危险时，服务人员可以暂停接触、撤至安全区域并联系客户，不应冒险强行操作。</li>
+          <li><b>意外处理：</b>发生人员受伤、宠物受伤或走失、财物损坏等情况，双方应及时通知、合理救助并保留证据。责任依据事实、过错、因果关系及法律规定确定。</li>
+          <li><b>极端天气：</b>暴雪、道路结冰、道路封闭或其他现实安全风险导致无法安全上门时，双方协商改期、替代安排或按实际完成情况结算。</li>
+          <li><b>影像与隐私：</b>服务记录仅用于履约核验、安全管理及争议处理，不代表客户同意公开或宣传使用。拍摄应限于必要范围，避开无关人员和无关私人信息。</li>
+          <li><b>责任边界：</b>本协议不免除任何一方依法应承担的责任，不排除消费者依法享有的权利。</li>
+          <li><b>预约变更：</b>服务日期、项目、宠物数量或进门方式发生变化时，双方应通过可留存方式确认。</li>
+        </ul>
+      </details>
+    </div>
+    <label class="consent"><input type="checkbox" name="protocolAccepted" required><span>我已阅读并同意《门道上门宠物照护服务协议》，确认所填写的信息真实，并理解服务范围、安全规则及双方责任。<b class="req">*</b></span></label>
+    <div class="agreement" style="margin-top:13px">
+      <b style="font-size:13px">服务过程影像记录单独确认</b>
+      <p class="hint">服务人员将在约定服务区域内记录必要的服务过程，用于履约核验、安全管理及争议处理，并通过约定渠道提供查看方式；不会因此获得公开宣传使用授权。</p>
+      <label class="consent"><input type="checkbox" name="videoAccepted" required><span>我已了解并单独同意本次服务按上述范围进行过程记录。<b class="req">*</b></span></label>
+    </div>
+    <p class="hint">重复预约时，如协议版本没有重要变化，可沿用已确认版本；如协议有重要更新或本次存在特殊风险，将再次提示确认。</p>
+  </section>
+  <section class="card summary" aria-labelledby="summaryTitle">
+    <h2 class="section-title" id="summaryTitle"><span class="num">06</span> 最终预约信息确认</h2>
+    <p class="hint">请在提交前核对以下内容。摘要会根据表单填写实时更新。</p>
+    <div class="summary-grid">
+      <div class="summary-item"><small>客户与联系方式</small><strong id="sumCustomer">待填写</strong></div>
+      <div class="summary-item"><small>上门地址</small><strong id="sumAddress">待填写</strong></div>
+      <div class="summary-item"><small>宠物信息</small><strong id="sumPet">待填写</strong></div>
+      <div class="summary-item"><small>健康与行为说明</small><strong id="sumSafety">待填写</strong></div>
+      <div class="summary-item"><small>服务项目</small><strong id="sumServices">待选择</strong></div>
+      <div class="summary-item"><small>上门安排</small><strong id="sumSchedule">待选择</strong></div>
+      <div class="summary-item"><small>本次特别交代</small><strong id="sumSpecial">无</strong></div>
+      <div class="summary-item"><small>协议与影像授权</small><strong id="sumConsent">待确认</strong></div>
+    </div>
+    <p class="summary-note">提交后将在当前设备生成 JSON 预约文件。文件不会自动发送给门道工作人员，也不代表预约已确认；请下载后通过双方约定的安全渠道发送。</p>
+    <label class="consent review-check"><input type="checkbox" id="finalReview" required><span>我已核对以上预约信息，确认本次选择和填写内容准确无误，同意生成并提交预约申请文件。<b class="req">*</b></span></label>
+  </section>
+  <section class="card"><button class="submit" type="submit">确认信息并生成预约 JSON</button><p class="privacy">预约文件包含联系方式、服务地址及宠物信息，请妥善保管并仅发送给门道工作人员。</p></section>
 </form>
 <section class="card result" id="result" aria-live="polite">
   <h2>预约文件已生成</h2>
@@ -114,32 +170,50 @@ const form=document.getElementById('bookingForm');
 const start=document.getElementById('startDate'), end=document.getElementById('endDate');
 const now=new Date(), localDate=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
 start.min=localDate; end.min=localDate;
-start.addEventListener('change',()=>{end.min=start.value||localDate;if(end.value&&end.value<start.value)end.value=start.value;});
+start.addEventListener('change',()=>{end.min=start.value||localDate;if(end.value&&end.value<start.value)end.value=start.value;updateSummary();});
+const val=name=>String(form.elements[name]?.value||'').trim();
+const set=(id,value)=>document.getElementById(id).textContent=value||'待填写';
+function updateSummary(){
+  const services=[...document.querySelectorAll('input[name="services"]:checked')].map(x=>x.value);
+  set('sumCustomer',[val('name'),val('phone'),val('wechat')?('微信：'+val('wechat')):''].filter(Boolean).join(' / '));
+  set('sumAddress',[val('community'),val('address')].filter(Boolean).join('，'));
+  set('sumPet',[val('petName'),val('petType'),val('petCount')?val('petCount')+'只':'',val('petAge')].filter(Boolean).join(' / '));
+  set('sumSafety',(val('health')?'健康说明已填写':'健康说明待填写')+'；'+(val('behavior')?'行为风险说明已填写':'行为风险说明待填写'));
+  set('sumServices',services.join('、')||'尚未选择');
+  set('sumSchedule',[start.value,end.value].filter(Boolean).join(' 至 ')+(val('visits')?'；每天'+val('visits'):'')+(val('time')?'；'+val('time'):''));
+  set('sumSpecial',val('special')||'无');
+  set('sumConsent',(form.elements.protocolAccepted.checked?'服务协议已确认':'服务协议待确认')+'；'+(form.elements.videoAccepted.checked?'影像授权已确认':'影像授权待确认'));
+}
+form.addEventListener('input',updateSummary);
+form.addEventListener('change',updateSummary);
+updateSummary();
 form.addEventListener('submit',e=>{
   e.preventDefault();
+  if(!form.reportValidity())return;
   const services=[...document.querySelectorAll('input[name="services"]:checked')].map(x=>x.value);
   if(!services.length){alert('请至少选择一项服务');return;}
   if(end.value<start.value){alert('结束日期不能早于开始日期');return;}
   const id='MD-'+localDate.replaceAll('-','')+'-'+crypto.randomUUID().slice(0,8).toUpperCase();
   const data={
-    schema_version:'1.0.0',
+    schema_version:'1.1.0',
     booking_id:id,
     created_at:new Date().toISOString(),
     source:'mendao_public_booking_form',
-    customer:{name:form.name.value.trim(),phone:form.phone.value.trim(),wechat:form.wechat.value.trim()},
-    address:{community:form.community.value.trim(),detail:form.address.value.trim(),access_method:form.access.value},
-    pet:{name:form.petName.value.trim(),type:form.petType.value,count:Number(form.petCount.value||1),age:form.petAge.value.trim(),care_notes:form.petNotes.value.trim()},
-    service:{items:services,start_date:start.value,end_date:end.value,visits_per_day:form.visits.value,preferred_time:form.time.value,special_instructions:form.special.value.trim()},
+    customer:{name:val('name'),phone:val('phone'),wechat:val('wechat')},
+    address:{community:val('community'),detail:val('address'),access_method:val('access')},
+    pet:{name:val('petName'),type:val('petType'),count:Number(val('petCount')||1),age:val('petAge'),care_notes:val('petNotes'),health_and_vaccination:val('health'),behavior_and_safety_risks:val('behavior')},
+    service:{items:services,start_date:start.value,end_date:end.value,visits_per_day:val('visits'),preferred_time:val('time'),special_instructions:val('special')},
+    agreement:{protocol_accepted:form.elements.protocolAccepted.checked,video_recording_accepted:form.elements.videoAccepted.checked,final_review_confirmed:document.getElementById('finalReview').checked,agreement_version:'1.0'},
     status:'pending',
     status_note:'客户提交的预约申请，尚未由服务方确认'
   };
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
   const url=URL.createObjectURL(blob), link=document.getElementById('downloadLink');
   link.href=url; link.download=`booking_${id}.json`;
-  document.getElementById('resultText').textContent=`预约编号：${id}。请下载文件并发送给门道工作人员。文件中包含你的联系方式和上门地址，请注意隐私安全。`;
+  document.getElementById('resultText').textContent=`预约编号：${id}。请下载文件并发送给门道工作人员。文件中包含联系方式、服务地址及宠物信息，请注意隐私安全。`;
   form.style.display='none';document.getElementById('result').style.display='block';
   window.scrollTo({top:0,behavior:'smooth'});
 });
-document.getElementById('newBooking').addEventListener('click',()=>{form.reset();form.style.display='block';document.getElementById('result').style.display='none';start.min=localDate;end.min=localDate;window.scrollTo({top:0,behavior:'smooth'});});
+document.getElementById('newBooking').addEventListener('click',()=>{form.reset();form.style.display='block';document.getElementById('result').style.display='none';start.min=localDate;end.min=localDate;updateSummary();window.scrollTo({top:0,behavior:'smooth'});});
 </script>
 </body></html>
