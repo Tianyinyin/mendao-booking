@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#29483e">
+<meta name="description" content="门道上门喂养预约申请">
+<title>门道 · 上门喂养预约</title>
+<style>
+:root{--ink:#20332e;--muted:#718078;--line:#e4eae6;--paper:#f5f7f4;--green:#29483e;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55}
+.hero{background:var(--green);color:white;padding:32px 22px 42px;border-radius:0 0 28px 28px}
+.hero-inner,.wrap{max-width:680px;margin:auto}
+.brand{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:2px;color:#d8e3dc}
+.mark{width:34px;height:34px;border:1px solid #b8c9bf;border-radius:11px;display:grid;place-items:center;font-size:18px}
+h1{font-size:27px;line-height:1.25;margin:25px 0 8px;font-weight:650}
+.hero p{margin:0;color:#d5e0d9;font-size:14px}
+.wrap{padding:0 16px 48px;margin-top:-19px}
+.card{background:var(--white);border:1px solid #edf0ed;border-radius:18px;padding:22px 18px;margin-bottom:14px;box-shadow:0 7px 22px rgba(24,48,39,.035)}
+.section-title{font-size:16px;font-weight:650;margin:0 0 17px;display:flex;align-items:center;gap:9px}
+.num{width:25px;height:25px;border-radius:8px;background:#edf3ef;color:var(--green);display:grid;place-items:center;font-size:12px}
+.field{margin:0 0 16px}.field:last-child{margin-bottom:0}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+.req{color:#bd6d4e;margin-left:3px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 13px;font:inherit;font-size:14px;color:var(--ink);background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#78988a;box-shadow:0 0 0 3px rgba(90,132,111,.1)}
+textarea{resize:vertical;min-height:86px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.check{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px}
+.check input{width:auto;accent-color:var(--green)}
+.notice{font-size:12px;color:#6c786f;background:#f5f8f5;padding:12px;border-radius:10px;margin-top:14px}
+.submit{width:100%;border:0;border-radius:12px;background:var(--green);color:white;padding:15px;font-size:15px;font-weight:650;cursor:pointer}
+.submit:hover{background:#1d3930}
+.privacy{font-size:11px;color:var(--muted);text-align:center;margin:12px 8px 0}
+footer{text-align:center;color:#9aa69f;font-size:11px;padding:0 0 28px}
+.result{display:none}
+.result h2{font-size:20px;margin:0 0 8px}
+.result p{font-size:13px;color:var(--muted)}
+.download{display:inline-block;text-decoration:none;background:var(--green);color:white;border-radius:10px;padding:12px 18px;font-size:14px;font-weight:600;margin-top:8px}
+.secondary{display:block;margin:14px auto 0;border:0;background:transparent;color:var(--green);text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
+@media(max-width:480px){.hero{padding-top:27px}.grid{grid-template-columns:1fr}.card{padding:19px 16px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-inner">
+  <div class="brand"><span class="mark">门</span><span>MENDAO · 门道</span></div>
+  <h1>让每一次照护，<br>都安心有回应。</h1>
+  <p>上门喂养预约申请 · 请填写以下信息</p>
+</div></header>
+<main class="wrap">
+<form id="bookingForm">
+  <section class="card">
+    <h2 class="section-title"><span class="num">01</span> 联系方式</h2>
+    <div class="field"><label for="name">称呼<span class="req">*</span></label><input id="name" name="name" autocomplete="name" placeholder="怎么称呼您" required maxlength="60"></div>
+    <div class="grid">
+      <div class="field"><label for="phone">联系电话<span class="req">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="用于联系确认" required pattern="[0-9+\-\s]{7,20}" maxlength="20"></div>
+      <div class="field"><label for="wechat">微信号</label><input id="wechat" name="wechat" placeholder="选填" maxlength="60"></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2 class="section-title"><span class="num">02</span> 上门地址</h2>
+    <div class="field"><label for="community">小区 / 楼宇名称<span class="req">*</span></label><input id="community" name="community" placeholder="例如：幸福花园" required maxlength="120"></div>
+    <div class="field"><label for="address">详细地址<span class="req">*</span></label><input id="address" name="address" placeholder="楼栋、单元、门牌号" required maxlength="200"></div>
+    <div class="field"><label for="access">上门方式</label><select id="access" name="access"><option value="">请选择（选填）</option><option>客户在家</option><option>提供钥匙 / 门禁方式，后续单独沟通</option><option>其他方式，后续沟通</option></select></div>
+  </section>
+  <section class="card">
+    <h2 class="section-title"><span class="num">03</span> 宠物信息</h2>
+    <div class="grid">
+      <div class="field"><label for="petName">宠物昵称<span class="req">*</span></label><input id="petName" name="petName" placeholder="宠物的名字" required maxlength="60"></div>
+      <div class="field"><label for="petType">宠物类型<span class="req">*</span></label><select id="petType" name="petType" required><option value="">请选择</option><option>猫</option><option>狗</option><option>其他</option></select></div>
+    </div>
+    <div class="grid">
+      <div class="field"><label for="petCount">宠物数量</label><input id="petCount" name="petCount" type="number" min="1" max="20" value="1"></div>
+      <div class="field"><label for="petAge">年龄</label><input id="petAge" name="petAge" placeholder="例如：2岁" maxlength="40"></div>
+    </div>
+    <div class="field"><label for="petNotes">健康情况 / 过敏禁忌 / 性格习惯</label><textarea id="petNotes" name="petNotes" placeholder="例如：对某种食物过敏、怕生、需要喂药等" maxlength="1500"></textarea></div>
+  </section>
+  <section class="card">
+    <h2 class="section-title"><span class="num">04</span> 服务与时间</h2>
+    <div class="field"><label>需要的服务<span class="req">*</span></label><div class="checks">
+      <label class="check"><input type="checkbox" name="services" value="喂食"> 喂食</label>
+      <label class="check"><input type="checkbox" name="services" value="换水"> 换水</label>
+      <label class="check"><input type="checkbox" name="services" value="清理猫砂 / 排泄物"> 清理猫砂 / 排泄物</label>
+      <label class="check"><input type="checkbox" name="services" value="陪伴互动"> 陪伴互动</label>
+      <label class="check"><input type="checkbox" name="services" value="简单清洁"> 简单清洁</label>
+      <label class="check"><input type="checkbox" name="services" value="其他"> 其他</label>
+    </div></div>
+    <div class="grid">
+      <div class="field"><label for="startDate">开始日期<span class="req">*</span></label><input id="startDate" name="startDate" type="date" required></div>
+      <div class="field"><label for="endDate">结束日期<span class="req">*</span></label><input id="endDate" name="endDate" type="date" required></div>
+    </div>
+    <div class="grid">
+      <div class="field"><label for="visits">每天上门次数</label><select id="visits" name="visits"><option>1次</option><option>2次</option><option>3次</option><option>按需沟通</option></select></div>
+      <div class="field"><label for="time">期望上门时段</label><select id="time" name="time"><option>上午</option><option>中午</option><option>下午</option><option>晚上</option><option>时间灵活，可沟通</option></select></div>
+    </div>
+    <div class="field"><label for="special">本次特别交代</label><textarea id="special" name="special" placeholder="仅填写本次预约需要特别注意的事项" maxlength="1500"></textarea></div>
+    <div class="notice">本页面为独立预约表单。提交后会在当前设备生成并下载一份 JSON 预约文件，不会自动发送给门道工作人员，也不代表预约已确认。请将下载的文件发送给门道工作人员完成预约申请。</div>
+  </section>
+  <section class="card"><button class="submit" type="submit">生成预约 JSON 文件</button><p class="privacy">请确认联系方式和地址准确。预约文件包含个人及地址信息，请妥善保管并仅发送给服务方。</p></section>
+</form>
+<section class="card result" id="result" aria-live="polite">
+  <h2>预约文件已生成</h2>
+  <p id="resultText">请下载并发送给门道工作人员。工作人员收到文件后，才能处理你的预约申请。</p>
+  <a class="download" id="downloadLink" href="#">下载预约 JSON</a>
+  <button class="secondary" id="newBooking" type="button">返回表单，重新填写</button>
+</section>
+<footer>门道 MENDAO · 让照护更安心</footer>
+</main>
+<script>
+const form=document.getElementById('bookingForm');
+const start=document.getElementById('startDate'), end=document.getElementById('endDate');
+const now=new Date(), localDate=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+start.min=localDate; end.min=localDate;
+start.addEventListener('change',()=>{end.min=start.value||localDate;if(end.value&&end.value<start.value)end.value=start.value;});
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const services=[...document.querySelectorAll('input[name="services"]:checked')].map(x=>x.value);
+  if(!services.length){alert('请至少选择一项服务');return;}
+  if(end.value<start.value){alert('结束日期不能早于开始日期');return;}
+  const id='MD-'+localDate.replaceAll('-','')+'-'+crypto.randomUUID().slice(0,8).toUpperCase();
+  const data={
+    schema_version:'1.0.0',
+    booking_id:id,
+    created_at:new Date().toISOString(),
+    source:'mendao_public_booking_form',
+    customer:{name:form.name.value.trim(),phone:form.phone.value.trim(),wechat:form.wechat.value.trim()},
+    address:{community:form.community.value.trim(),detail:form.address.value.trim(),access_method:form.access.value},
+    pet:{name:form.petName.value.trim(),type:form.petType.value,count:Number(form.petCount.value||1),age:form.petAge.value.trim(),care_notes:form.petNotes.value.trim()},
+    service:{items:services,start_date:start.value,end_date:end.value,visits_per_day:form.visits.value,preferred_time:form.time.value,special_instructions:form.special.value.trim()},
+    status:'pending',
+    status_note:'客户提交的预约申请，尚未由服务方确认'
+  };
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
+  const url=URL.createObjectURL(blob), link=document.getElementById('downloadLink');
+  link.href=url; link.download=`booking_${id}.json`;
+  document.getElementById('resultText').textContent=`预约编号：${id}。请下载文件并发送给门道工作人员。文件中包含你的联系方式和上门地址，请注意隐私安全。`;
+  form.style.display='none';document.getElementById('result').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('newBooking').addEventListener('click',()=>{form.reset();form.style.display='block';document.getElementById('result').style.display='none';start.min=localDate;end.min=localDate;window.scrollTo({top:0,behavior:'smooth'});});
+</script>
+</body></html>
